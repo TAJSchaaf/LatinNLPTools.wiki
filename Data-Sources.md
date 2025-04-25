@@ -1,0 +1,2 @@
+- Where the texts come from
+- Why those texts were chosen
