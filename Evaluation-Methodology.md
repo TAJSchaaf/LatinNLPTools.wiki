@@ -1,0 +1,3 @@
+- Criteria for accuracy
+- Time measurement approach
+- Subjective usability notes
