@@ -1,0 +1,2 @@
+- What worked, what didn’t
+- How to expand the project
