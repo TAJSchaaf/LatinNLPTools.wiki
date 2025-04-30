@@ -5,7 +5,7 @@ Data: three sentence samples, each approximately 35 words long.
 Origin: 
 Unique features: names
 
-# Text from Caesar's Gallic Wars
+# Text from [Caesar's Gallic Wars](https://github.com/UniversalDependencies/UD_Latin-PROIEL/tree/master)
 Data:
 Origin:
 Unique features:
