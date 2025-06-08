@@ -3,7 +3,7 @@
 
 [1. LatinCY](#latincy)
 
-[2. Stanza](stanza)
+[2. Stanza](#stanza)
 
 [3. CLTK](#cltk)
 
@@ -48,6 +48,7 @@ Comparison of model performances is available [here](https://stanfordnlp.github.
 For my experiment, I used the ITTB model, as it has the highest performance rating across tasks and consists of medieval Latin, like my datasets. 
 
 <a name="cltk"/>
+
 # 3. The Classical Language Toolkit (CLTK)
 
 ## Background
