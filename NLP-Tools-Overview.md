@@ -1,5 +1,25 @@
-# LatinCy
-# Stanza
+
+#### Table of Contents
+
+[1. LatinCY](#latincy)
+
+[2. Stanza](stanza)
+
+[3. CLTK](#cltk)
+
+[4. UDPipe](#udpipe)
+
+[5. Treetagger](#tree)
+
+[6. Collatinus](#collat)
+
+<a name="latincy"/>
+
+# 1. LatinCy
+
+<a name="stanza"/>
+
+# 2. Stanza
 
 ## Model background
 Stanza is a [Python NLP package](https://stanfordnlp.github.io/stanza/) that applies neural networks to text analysis tasks, including tokenisation, lemmatisation, POS, and NER. Seventy languages are supported with pre-trained models, and users can train their own models as well. 
@@ -27,7 +47,8 @@ Comparison of model performances is available [here](https://stanfordnlp.github.
 
 For my experiment, I used the ITTB model, as it has the highest performance rating across tasks and consists of medieval Latin, like my datasets. 
 
-# The Classical Language Toolkit (CLTK)
+<a name="cltk"/>
+# 3. The Classical Language Toolkit (CLTK)
 
 ## Background
 CLTK is an [NLP Python library](http://cltk.org) designed to support low-resource classical languages like Latin and Greek. For Latin analysis, CLTK relies on Stanza's neural pipeline and ITTB model to provide [certain functionalities](https://cltk.pythonhumanities.com/02_starting.html?highlight=stanza). 
@@ -35,9 +56,24 @@ CLTK is an [NLP Python library](http://cltk.org) designed to support low-resourc
 ## Installation
 CLTK can be installed through pip in Terminal with `$ pip install cltk`.
 
-## Usage
+Once installed, the NLP function should be imported to build a pipeline. 
+```
+from cltk import NLP
+cltk_nlp = NLP(language="lat") # Load default Latin pipeline
+```
 
-# UDPipe
-# Treetagger
-# Collatinus
+## Usage
+In order for CLTK to analyse Latin text, it requires access to a lexicon. While running the analyse function, a prompt appeared in my terminal to download the lexicon to my computer for use. The lexicon ([Charlton T. Lewis’s An Elementary Latin Dictionary (1890)](https://docs.cltk.org/en/latest/cltk.lexicon.html)) appeared automatically in the CLTK resources folder `cltk_data` after approximately three minutes of downloading time. 
+
+<a name="udpipe"/>
+
+# 4. UDPipe
+
+<a name="tree"/>
+
+# 5. Treetagger
+
+<a name="collat"/>
+
+# 6. Collatinus
 
