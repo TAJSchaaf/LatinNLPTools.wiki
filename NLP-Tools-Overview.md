@@ -1,3 +1,4 @@
+# LatinCy
 # Stanza
 
 ## Model background
@@ -35,4 +36,8 @@ CLTK is an [NLP Python library](http://cltk.org) designed to support low-resourc
 CLTK can be installed through pip in Terminal with `$ pip install cltk`.
 
 ## Usage
+
+# UDPipe
+# Treetagger
+# Collatinus
 
