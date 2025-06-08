@@ -1,5 +1,5 @@
 # Model background
-Stanza is a Python NLP package that applies neural networks to text analysis tasks, including tokenisation, lemmatisation, POS, and NER. Seventy languages are supported with pre-trained models, and users can train their own models as well. 
+Stanza is a [Python NLP package](https://stanfordnlp.github.io/stanza/) that applies neural networks to text analysis tasks, including tokenisation, lemmatisation, POS, and NER. Seventy languages are supported with pre-trained models, and users can train their own models as well. 
 
 # Installation
 Stanza can be installed with a pip command in Terminal with `pip install stanza`.
@@ -7,11 +7,10 @@ Once the library has been imported to a python file, a language model can be sel
 
 ```
 import stanza
-stanza.download('en') # download English model
-nlp = stanza.Pipeline('en') # initialise English neural pipeline
+stanza.download('la') # download Latin model
+nlp = stanza.Pipeline('la') # initialise Latin neural pipeline
 ```
 
-For more information, visit [https://stanfordnlp.github.io/stanza/](https://stanfordnlp.github.io/stanza/)
 # Usage
 
 Stanza offers five pre-trained Latin language models. Each model is trained on a different UD data set: 
@@ -23,4 +22,4 @@ Stanza offers five pre-trained Latin language models. Each model is trained on a
 
 Comparison of model performances is available [here](https://stanfordnlp.github.io/stanza/performance.html).
 
-I decided to use the ITTB Latin model for this project, as it had one of the highest performances and is trained on medieval Latin, which my data sets consist of. 
+For my experiment, I used the ITTB model, as it has the highest performance rating across tasks and consists of medieval Latin, like my datasets. 
