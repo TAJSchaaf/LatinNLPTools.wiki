@@ -4,7 +4,7 @@
 Stanza is a [Python NLP package](https://stanfordnlp.github.io/stanza/) that applies neural networks to text analysis tasks, including tokenisation, lemmatisation, POS, and NER. Seventy languages are supported with pre-trained models, and users can train their own models as well. 
 
 ## Installation
-Stanza can be installed with a pip command in Terminal with `pip install stanza`.
+Stanza can be installed with a pip command in Terminal with `$ pip install stanza`.
 Once the library has been imported to a python file, a language model can be selected and a neural pipeline constructed.
 
 ```
@@ -25,3 +25,14 @@ Stanza offers five pre-trained Latin language models. Each model is trained on a
 Comparison of model performances is available [here](https://stanfordnlp.github.io/stanza/performance.html).
 
 For my experiment, I used the ITTB model, as it has the highest performance rating across tasks and consists of medieval Latin, like my datasets. 
+
+# The Classical Language Toolkit (CLTK)
+
+## Background
+CLTK is an [NLP Python library](http://cltk.org) designed to support low-resource classical languages like Latin and Greek. For Latin analysis, CLTK relies on Stanza's neural pipeline and ITTB model to provide [certain functionalities](https://cltk.pythonhumanities.com/02_starting.html?highlight=stanza). 
+
+## Installation
+CLTK can be installed through pip in Terminal with `$ pip install cltk`.
+
+## Usage
+
