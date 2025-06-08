@@ -1,5 +1,5 @@
 
-#### Table of Contents
+# Table of Contents
 
 [1. LatinCY](#latincy)
 
@@ -64,11 +64,35 @@ cltk_nlp = NLP(language="lat") # Load default Latin pipeline
 ```
 
 ## Usage
-In order for CLTK to analyse Latin text, it requires access to a lexicon. While running the analyse function, a prompt appeared in my terminal to download the lexicon to my computer for use. The lexicon ([Charlton T. Lewis’s An Elementary Latin Dictionary (1890)](https://docs.cltk.org/en/latest/cltk.lexicon.html)) appeared automatically in the CLTK resources folder `cltk_data` after approximately three minutes of downloading time. 
+In order for CLTK to analyse Latin text, it requires access to a lexicon. While running the analyse function, a prompt automatically appeared in my terminal to download the lexicon to my computer for use. The lexicon ([Charlton T. Lewis’s An Elementary Latin Dictionary (1890)](https://docs.cltk.org/en/latest/cltk.lexicon.html)) appeared automatically in the CLTK resources folder `cltk_data` after approximately three minutes of downloading time. 
 
 <a name="udpipe"/>
 
 # 4. UDPipe
+
+## Background
+
+UDPipe is an [NLP pipeline](https://lindat.mff.cuni.cz/services/udpipe/) for a diverse variety of tasks. Servicing 50 languages, UDPipe can be accessed through a variety of programming languages including R, Python, and Perl, as well as through its REST API. Like Stanza, UDPipe constructs an artificial neural network to process data and offers the opportunity to train new models. 
+
+## Installation
+
+UDPipe can be installed through pip in Terminal with `$ pip install ufal-udpipe`.
+
+Once installed, the model can be imported and the pipeline constructed as shown. Unlike Stanza and CLTK, it is necessary to download the language model to one's computer and provide the path. 
+
+```
+import ufal.udpipe
+model_path = "./" # provide path to language model
+model = Model.load(model_path)
+pipeline = Pipeline(model, "tokenize", Pipeline.DEFAULT, Pipeline.DEFAULT, "conllu")
+```
+
+## Usage
+
+UDPipe offers a similar variety of trained Latin models as Stanza does. For this experiment, I also selected the ITTB model for consistency with Stanza and CLTK. 
+
+UDPipe is developed to process .CONLLU files. Because I was working with .CSV files, it was necessary for me to add some checks in my code to prevent errors (see workbook). However, this was ultimately easy to account for.  
+
 
 <a name="tree"/>
 
