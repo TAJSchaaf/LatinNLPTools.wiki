@@ -1,6 +1,8 @@
 
 * **CLTK** Classical Language Tool Kit
 
+* **LLCT** Late Latin Charter Treebank
+
 * **LLM** Large Language Model
 
 * **NLP** Natural Language Processing
