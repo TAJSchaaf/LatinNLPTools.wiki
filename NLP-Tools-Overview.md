@@ -34,7 +34,7 @@ stanza.download('la') # download Latin model
 nlp = stanza.Pipeline('la') # initialise Latin neural pipeline
 ```
 
-## Usage
+## Notes
 
 Stanza offers five pre-trained Latin language models. Each model is trained on a different UD data set: 
 * ITTB model: [Index Thomisticus Treebank](https://github.com/UniversalDependencies/UD_Latin-ITTB), medieval Latin
@@ -63,7 +63,7 @@ from cltk import NLP
 cltk_nlp = NLP(language="lat") # Load default Latin pipeline
 ```
 
-## Usage
+## Notes
 In order for CLTK to analyse Latin text, it requires access to a lexicon. While running the analyse function, a prompt automatically appeared in my terminal to download the lexicon to my computer for use. The lexicon ([Charlton T. Lewis’s An Elementary Latin Dictionary (1890)](https://docs.cltk.org/en/latest/cltk.lexicon.html)) appeared automatically in the CLTK resources folder `cltk_data` after approximately three minutes of downloading time. 
 
 <a name="udpipe"/>
@@ -87,9 +87,9 @@ model = Model.load(model_path)
 pipeline = Pipeline(model, "tokenize", Pipeline.DEFAULT, Pipeline.DEFAULT, "conllu")
 ```
 
-## Usage
+## Notes
 
-UDPipe offers a similar variety of trained Latin models as Stanza does. For this experiment, I also selected the ITTB model for consistency with Stanza and CLTK. 
+UDPipe offers a similar variety of trained Latin models to Stanza. For this experiment, I also selected the ITTB model for consistency with Stanza and CLTK. 
 
 UDPipe is developed to process .CONLLU files. Because I was working with .CSV files, it was necessary for me to add some checks in my code to prevent errors (see workbook). However, this was ultimately easy to account for.  
 
@@ -114,7 +114,7 @@ I took the following steps to initialise the model:
 treetagger_dir = "PATH/TO/DOWNLOAD"
 tagger = treetaggerwrapper.TreeTagger(TAGLANG='la', TAGDIR=treetagger_dir, TAGOPT='-token -lemma -sgml -quiet')
 ```
-## Usage
+## Notes
 
 TreeTagger uses its own complex POS tags set rather than UPOS. As a result, I used ChatGPT to write an additional function in the TreeTagger Jupyter Notebook to convert as many tags as possible into UPOS. I was not able to account for all cases, however, and it was not possible to find a list of all TreeTagger tags online. 
 
