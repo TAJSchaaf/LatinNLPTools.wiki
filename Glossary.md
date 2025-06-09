@@ -1,1 +1,9 @@
-UPOS Universal Part-Of-Speech Tags
+
+* **LLM** Large Language Model
+
+* **NLP** Natural Language Processing
+
+* **POS** Part-Of-Speech (tags)
+
+* **UPOS** Universal Part-Of-Speech (tags)
+
