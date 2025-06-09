@@ -40,7 +40,7 @@ Stanza offers five pre-trained Latin language models. Each model is trained on a
 * ITTB model: [Index Thomisticus Treebank](https://github.com/UniversalDependencies/UD_Latin-ITTB), medieval Latin
 * LLCT model: [Late Latin Charter Treebank](https://github.com/UniversalDependencies/UD_Latin-LLCT), medieval Latin
 * PROEIL model: [PROEIL Treebank](https://github.com/UniversalDependencies/UD_Latin-PROIEL), medieval and classical Latin
-* Perseus model: [Ancient Latin Treebank](https://github.com/UniversalDependencies/UD_Latin-Perseus), classical Latin
+* Perseus model: [Latin Dependency Treebank](https://github.com/UniversalDependencies/UD_Latin-Perseus), classical Latin
 * UDante model: [Latin texts of Dante Alighieri](https://github.com/UniversalDependencies/UD_Latin-UDante), medieval Latin
 
 Comparison of model performances is available [here](https://stanfordnlp.github.io/stanza/performance.html).
@@ -96,7 +96,27 @@ UDPipe is developed to process .CONLLU files. Because I was working with .CSV fi
 
 <a name="tree"/>
 
-# 5. Treetagger
+# 5. TreeTagger
+
+## Background
+
+TreeTagger is a [downloadable tool](https://www.cis.uni-muenchen.de/~schmid/tools/TreeTagger/) for POS-tagging and lemmatizing developed at the University of Stuttgart using binary trees. It has a variety of language supports, can be trained for new languages, and can be adapted for multiple programming languages through the support of wrappers. Its [Latin language package](https://www.cis.uni-muenchen.de/~schmid/tools/TreeTagger/data/Latin-parameter-file-readme) was trained on the PROIEL, PERSEUS, and Index Thomisticus databanks. [RNNTagger](https://www.cis.uni-muenchen.de/~schmid/tools/RNNTagger/), another popular language model that I didn't include in this experiment, was developed by the same team and extends TreeTagger's capabilities with a Deep Learning library. 
+ 
+## Installation
+
+The TreeTagger home page offers multiple download options based on computer type. I initially downloaded the ARM-64 package for my MacBook; however, running my code led me to discover that this package does not support the Apple M3 chip. Downloading the MacOSX-Intel package worked as an alternative. 
+
+To use the TreeTagger package within a Python script, I downloaded the python TreeTagger wrapper with pip: `$ pip install treetaggerwrapper`.
+
+I took the following steps to initialise the model:
+
+```
+treetagger_dir = "PATH/TO/DOWNLOAD"
+tagger = treetaggerwrapper.TreeTagger(TAGLANG='la', TAGDIR=treetagger_dir, TAGOPT='-token -lemma -sgml -quiet')
+```
+## Usage
+
+TreeTagger uses its own complex POS tags set rather than UPOS. As a result, I used ChatGPT to write an additional function in the TreeTagger Jupyter Notebook to convert as many tags as possible into UPOS. I was not able to account for all cases, however, and it was not possible to find a list of all TreeTagger tags online. 
 
 <a name="collat"/>
 
