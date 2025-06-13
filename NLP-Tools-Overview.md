@@ -1,25 +1,19 @@
 
 # Table of Contents
 
-[1. LatinCY](#latincy)
+[1. Stanza](#stanza)
 
-[2. Stanza](#stanza)
+[2. CLTK](#cltk)
 
-[3. CLTK](#cltk)
+[3. UDPipe](#udpipe)
 
-[4. UDPipe](#udpipe)
+[4. Treetagger](#tree)
 
-[5. Treetagger](#tree)
+[5. LatinCy](#latincy)
 
 [6. Collatinus](#collat)
 
-<a name="latincy"/>
-
-# 1. LatinCy
-
-<a name="stanza"/>
-
-# 2. Stanza
+# 1. Stanza
 
 ## Model background
 Stanza is a [Python NLP package](https://stanfordnlp.github.io/stanza/) that applies neural networks to text analysis tasks, including tokenisation, lemmatisation, POS, and NER. Seventy languages are supported with pre-trained models, and users can train their own models as well. 
@@ -49,7 +43,7 @@ For my experiment, I used the ITTB model, as it has the highest performance rati
 
 <a name="cltk"/>
 
-# 3. The Classical Language Toolkit (CLTK)
+# 2. The Classical Language Toolkit (CLTK)
 
 ## Background
 CLTK is an [NLP Python library](http://cltk.org) designed to support low-resource classical languages like Latin and Greek. For Latin analysis, CLTK relies on Stanza's neural pipeline and ITTB model to provide [certain functionalities](https://cltk.pythonhumanities.com/02_starting.html?highlight=stanza). 
@@ -68,7 +62,7 @@ In order for CLTK to analyse Latin text, it requires access to a lexicon. While 
 
 <a name="udpipe"/>
 
-# 4. UDPipe
+# 3. UDPipe
 
 ## Background
 
@@ -96,7 +90,7 @@ UDPipe is developed to process .CONLLU files. Because I was working with .CSV fi
 
 <a name="tree"/>
 
-# 5. TreeTagger
+# 4. TreeTagger
 
 ## Background
 
@@ -117,6 +111,35 @@ tagger = treetaggerwrapper.TreeTagger(TAGLANG='la', TAGDIR=treetagger_dir, TAGOP
 ## Notes
 
 TreeTagger uses its own complex POS tags set rather than UPOS. As a result, I used ChatGPT to write an additional function in the TreeTagger Jupyter Notebook to convert as many tags as possible into UPOS. I was not able to account for all cases, however, and it was not possible to find a list of all TreeTagger tags online. 
+
+<a name="latincy"/>
+
+# 5. LatinCy
+
+## Background
+
+LatinCy is a [set of pipelines](https://huggingface.co/latincy) trained for NLP in Latin by Patrick J. Burns. Based on the NLP platform SpaCy, LatinCy offers tools for tokenisation, lemmatisation,POS-tagging and other tasks such as NER. LatinCy offers three models based on size: 'la-core-web-sm', 'la-core-web-md', and 'la-core-web-lg'. It was not possible for me to load the LatinCy model due to issues with the installation of SpaCy (see Notes). Therefore, I did not end up testing the model.  
+
+<a name="stanza"/>
+
+## Installation
+In order to use LatinCy, it is first necessary to install the spaCy library with `$pip install -U spacy`.
+
+Once spacy is installed, it is necessary to download a Latin model with one of the following commands:
+```
+$pip install "la-core-web-sm @ https://huggingface.co/latincy/la_core_web_sm/resolve/main/la_core_web_sm-any-py3-none-any.whl"
+
+$pip install "la-core-web-md @ https://huggingface.co/latincy/la_core_web_md/resolve/main/la_core_web_md-any-py3-none-any.whl"
+
+$pip install "la-core-web-lg @ https://huggingface.co/latincy/la_core_web_lg/resolve/main/la_core_web_lg-any-py3-none-any.whl"
+```
+
+Within the python file, the model can be accessed with the following command:
+```
+nlp = spacy.load('la_core_web_lg')
+```
+
+## Notes
 
 <a name="collat"/>
 
